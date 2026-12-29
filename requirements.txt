@@ -1,0 +1,8 @@
+Flask>=3.0
+openpyxl>=3.1
+xlrd>=2.0
+pypdf>=4.0
+# 原生桌面窗口（源码模式 python desktop_main.py 与 PyInstaller 打包需要）
+pywebview>=6.0
+pythonnet>=3.0
+# 打包工具：pip install pyinstaller

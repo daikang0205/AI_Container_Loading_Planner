@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Container Loading Planner · 智能集装箱装箱规划</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/static/css/app.css" />
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand" id="brandBtn" title="AI Container Loading Planner">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30">
+          <rect x="2" y="7" width="28" height="18" rx="3" fill="none" stroke="#34D3B3" stroke-width="1.8"/>
+          <path d="M8 7v18M14 7v18M22 7v18" stroke="#34D3B3" stroke-width="1.2" opacity="0.65"/>
+          <rect x="15" y="11" width="6" height="7" rx="1" fill="#F5A623"/>
+          <rect x="22" y="13" width="6" height="5" rx="1" fill="#4CA8F2"/>
+          <path d="M2 12h28" stroke="#8FB4E8" stroke-width="1" opacity="0.55"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title" data-i18n="app_title">AI 智能集装箱装箱规划</div>
+        <div class="brand-sub" data-i18n="app_sub">装箱软件 v1.0</div>
+      </div>
+    </div>
+    <div class="top-project" id="topProject"></div>
+    <div class="top-right">
+      <div class="unit-group" id="unitControls">
+        <label class="unit-item"><span data-i18n="dim_unit">尺寸显示</span>
+          <select id="dimUnitSelect" class="mini-select">
+            <option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option>
+          </select>
+        </label>
+        <label class="unit-item"><span data-i18n="weight_unit">重量显示</span>
+          <select id="weightUnitSelect" class="mini-select">
+            <option value="kg">kg</option><option value="ton">ton</option><option value="lb">lb</option>
+          </select>
+        </label>
+      </div>
+      <label class="lang-wrap" title="Interface language">
+        <span class="lang-globe">文</span>
+        <select id="langSelect" class="lang-select"></select>
+      </label>
+      <span id="saveIndicator" class="save-ind"></span>
+      <button id="btnProjectsTop" class="btn btn-ghost-light" data-i18n="nav_projects">项目列表</button>
+    </div>
+  </header>
+
+  <div id="projectsView" class="projects-view hidden">
+    <div class="projects-inner">
+      <div class="projects-head">
+        <div>
+          <h1 data-i18n="projects_title">项目列表</h1>
+          <p data-i18n="projects_sub" class="muted"></p>
+        </div>
+        <div class="projects-head-actions">
+          <button id="btnSampleProject" class="btn btn-soft" data-i18n="btn_sample">加载示例项目</button>
+          <button id="btnNewProject" class="btn btn-primary" data-i18n="btn_new_project">新建项目（上传箱单）</button>
+        </div>
+      </div>
+      <div class="projects-toolbar">
+        <input id="projectSearch" class="input search-input" type="search" data-i18n-ph="search_placeholder" placeholder="搜索项目名称 / 客户 / PO…" />
+        <div class="seg" id="projectFilter">
+          <button data-filter="all" class="seg-btn active" data-i18n="filter_all">全部</button>
+          <button data-filter="active" class="seg-btn" data-i18n="filter_active">进行中</button>
+          <button data-filter="archived" class="seg-btn" data-i18n="filter_archived">已归档</button>
+        </div>
+      </div>
+      <div id="projectsGrid" class="projects-grid"></div>
+    </div>
+  </div>
+
+  <div id="workbench" class="workbench hidden">
+    <aside class="sidebar">
+      <div class="side-project" id="sideProject"></div>
+      <nav class="side-steps" id="stepNav">
+        <button class="step-btn" data-step="1"><span class="step-num">1</span><span class="step-tx"><b data-i18n="step1">上传与识别</b><small data-i18n="step1_short"></small></span></button>
+        <button class="step-btn" data-step="2"><span class="step-num">2</span><span class="step-tx"><b data-i18n="step2">货物属性</b><small data-i18n="step2_short"></small></span></button>
+        <button class="step-btn" data-step="3"><span class="step-num">3</span><span class="step-tx"><b data-i18n="step3">柜型与优化</b><small data-i18n="step3_short"></small></span></button>
+        <button class="step-btn" data-step="4"><span class="step-num">4</span><span class="step-tx"><b data-i18n="step4">3D 调整</b><small data-i18n="step4_short"></small></span></button>
+        <button class="step-btn" data-step="5"><span class="step-num">5</span><span class="step-tx"><b data-i18n="step5">报告导出</b><small data-i18n="step5_short"></small></span></button>
+      </nav>
+      <div class="side-foot">
+        <div class="side-save" id="sideSave"></div>
+        <button id="btnBackProjects" class="btn btn-dark-line btn-block" data-i18n="nav_projects">项目列表</button>
+      </div>
+    </aside>
+    <main class="main" id="mainArea">
+      <section id="panel-data" class="panel hidden"></section>
+      <section id="panel-attrs" class="panel hidden"></section>
+      <section id="panel-optimize" class="panel hidden"></section>
+      <section id="panel-adjust" class="panel hidden"></section>
+      <section id="panel-report" class="panel hidden"></section>
+    </main>
+  </div>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot" class="toast-root"></div>
+<div id="loadingOverlay" class="loading-overlay hidden">
+  <div class="loading-card">
+    <div class="spinner"></div>
+    <div id="loadingText" class="loading-text"></div>
+    <div id="loadingSub" class="loading-sub"></div>
+  </div>
+</div>
+<div id="ctxMenu" class="ctx-menu hidden"></div>
+<input type="file" id="hiddenFileInput" class="hidden" />
+
+<script src="/static/js/i18n.js"></script>
+<script src="/static/js/viewer3d.js"></script>
+<script src="/static/js/app.js"></script>
+<script src="/static/js/adjust.js"></script>
+</body>
+</html>

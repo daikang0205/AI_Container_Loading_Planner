@@ -1,0 +1,6 @@
+﻿Package No.,PO / Group,Description,Qty (Packages),Length (mm),Width (mm),Height (mm),Gross Weight (kg/pc),Net Weight (kg/pc),CBM (total),Remarks
+REA,PO 24402,REACTOR,12,1000,800,1100,350,320,10.56,Industrial equipment
+TRF,PO 24402,TRANSFORMER,4,1500,900,1200,520,480,6.48,Heavy unit
+ACC,PO 24478,ACCESSORIES,6,1100,900,900,180,150,5.346,Fragile accessories
+SP,PO 24478,SMALL PARTS,8,400,300,300,25,20,0.288,Spare parts
+TOTAL,,,30,,,,,,,
